@@ -1,0 +1,148 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "Lower Bound C_4a > 2.2296736675 on the Cap Set Constant"
+  description: >-
+    Self-contained Lean 4.36.0 + Mathlib v4.36.0 formalization establishing the
+    rational lower bound C_4a := sup_{n >= 1} r_3(n)^(1/n) > 22296736675 / 10^10
+    = 2.2296736675 (via 222967366751 / 10^11 <= C_4a) for the asymptotic growth
+    constant of cap sets in F_3^n (teorth/optimizationproblems constant 4a),
+    improving Lu (2026, 2.229206), LaVerdi (2026, 2.2296357841*), and Linge
+    (2026, 2.2296496059*). Adapts Lu's (2026) two-color 7D slot recursion,
+    grouped-node binary-flag cone filling (Proposition 5.2), and spectral
+    bootstrap in Lean 4.36.0, and uses the 27-row 8-bit gadget family recorded
+    by Linge (2026) in the LaVerdi-Linge construction to certify a 28-step
+    closed-walk AB-block synchronizer A^14 B^14 (14 A-layout steps and 14
+    B-layout steps, with positions 0 and 27 handled separately in the DP
+    certificate) and four-step 64-bit fixed-point spectral bootstrap verified
+    under standard axioms [propext, Classical.choice, Quot.sound].
+  authors:
+    - "G. Du"
+  license: "CC-BY-NC-SA-4.0"
+  responsible_maintainers:
+    - "G. Du"
+
+classification:
+  arxiv:
+    - "math.CO"
+    - "math.NT"
+  msc2020:
+    - "05D10"
+    - "11B25"
+    - "51E21"
+
+sources:
+  - title: "A Constructive Lower Bound for the Growth Constant of Ternary Cap Sets: Two-Color Recursion and Closed-Walk Synchronization"
+    authors:
+      - "ZeHua Lu"
+    id: "doi:10.48550/arxiv.2611.30110"
+    type: "paper"
+    location: "arXiv:2611.30110 (November 2026)"
+    relationship: "adapts"
+    author_endorsement: "not-contacted"
+    note: >-
+      Substantive upstream source [L2026] introducing the two-color recursion
+      over 7D slot alphabets (U = 64 + 136, M = 16 + 83 + 83), closed-walk
+      synchronization, grouped-node binary-flag filling (Proposition 5.2), and
+      spectral bootstrapping (proving C_4a > 2.229206468135). This repository
+      formalizes those recursion, cone-filling, and spectral-bootstrap
+      components in Lean 4.36.0 and certifies a 28-step AB-block synchronizer
+      A^14 B^14 (14 A-steps and 14 B-steps, with positions 0 and 27 treated
+      separately in the DP certificate) over the 27-row 8-bit gadget family of
+      [Lin2026], plus a four-step 64-bit fixed-point 1D
+      inclusion-exclusion bootstrap raising the bound to C_4a > 2.2296736675.
+  - title: "On large subsets of F_q^n with no three-term arithmetic progression"
+    authors:
+      - "Jordan S. Ellenberg"
+      - "Dion Gijswijt"
+    id: "doi:10.4007/annals.2017.185.1.8"
+    type: "paper"
+    location: "Annals of Mathematics (2) 185 (2017), no. 1, 339-343"
+    relationship: "background"
+    author_endorsement: "not-contacted"
+    note: "Polynomial-method upper bound C_4a <= 2.756 ([EG2016])."
+  - title: "New lower bounds for cap sets"
+    authors:
+      - "Fred Tyrrell"
+    id: "doi:10.48550/arxiv.2209.10045"
+    type: "paper"
+    location: "Discrete Analysis 2023 (20), arXiv:2209.10045"
+    relationship: "background"
+    author_endorsement: "not-contacted"
+    note: "Earlier recursive cap-set lower bound C_4a >= 2.2180 ([T2023])."
+  - title: "Cap-set capacity: certified Lambda > 2.2296357841"
+    authors:
+      - "Alexander LaVerdi"
+    id: "https://github.com/alexanderlvdi/capset-lower-bound-/tree/aa3817c"
+    type: "other"
+    location: "https://github.com/alexanderlvdi/capset-lower-bound-/tree/aa3817c"
+    relationship: "background"
+    author_endorsement: "not-contacted"
+    note: "Prior bound C_4a > 2.2296357841* ([LaV2026])."
+  - title: "Cap set capacity: certified Lambda > 2.2296496059"
+    authors:
+      - "Jack Linge"
+    id: "https://github.com/Jacklinge12/capset-capacity-bound/tree/9e6632aea4ba76622e99885651350e9079aebe4c"
+    type: "other"
+    location: "https://github.com/Jacklinge12/capset-capacity-bound/tree/9e6632aea4ba76622e99885651350e9079aebe4c"
+    relationship: "adapts"
+    author_endorsement: "not-contacted"
+    note: "Prior tabulated lower bound C_4a > 2.2296496059* ([Lin2026]); its 27-row 8-bit gadget family (gadgetRows in CapSetLowerBound/Gadget28Sync.lean) is reused here in the 28-step A^14 B^14 closed-walk synchronizer."
+  - title: "Optimization Problems: Constant 4a (The cap set constant)"
+    contributors:
+      - name: "Terence Tao"
+        role: "maintainer"
+    id: "https://teorth.github.io/optimizationproblems/constants/4a.html"
+    type: "other"
+    location: "https://github.com/teorth/optimizationproblems/blob/main/constants/4a.md"
+    relationship: "background"
+    note: "Public problem table defining C_4a and recording upper and lower bounds."
+
+related_formalizations: []
+
+status:
+  scope: >-
+    Complete formal proof of C4aCapSet.cap_set_lower_bound on Mathlib v4.36.0
+    using only [propext, Classical.choice, Quot.sound], with no sorry in the
+    proof development (excluding the Comparator placeholder in Challenge.lean).
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+    - "propext"
+    - "Quot.sound"
+    - "Classical.choice"
+  main_results:
+    - declaration: "C4aCapSet.cap_set_lower_bound"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms:
+        - "propext"
+        - "Quot.sound"
+        - "Classical.choice"
+      comparator_config: "comparator.json"
+
+automation:
+  methods:
+    - method: "agent"
+      prompting_notes: >-
+        Offline numerical search discovered the 28-step AB-block synchronizer
+        parameters and four spectral bootstrap certificates outside Lean;
+        separately, AI-assisted Lean 4.36.0 formalization and tactic synthesis
+        built the 7D slot alphabets, parameterized binary-matrix counting
+        recurrence for block sizes b >= 144, layered cone filling, and 64-bit
+        fixed-point bootstrap proofs (using decide +kernel, decide, omega,
+        simp, positivity, ring, linarith, norm_num, field_simp, and nlinarith).
+
+fidelity:
+  divergences: >-
+    Formalizes the supremum definition C_4a = sup_{n >= 1} r_3(n)^(1/n)
+    matching teorth/optimizationproblems constants/4a.md. Limitation: C_4a > 2.2296736675
+    remains well below the Ellenberg-Gijswijt upper bound 2.756 and does not
+    determine the exact value of C_4a.
+
+review:
+  status: "unreviewed"
+  notes: >-
+    Machine-checked in Lean 4.36.0 under standard axioms only; no independent
+    human or third-party referee report accompanies this formalization.
