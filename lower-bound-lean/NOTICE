@@ -1,0 +1,16 @@
+Third-Party Attribution and Data Boundary
+=========================================
+
+The 27-row 8-bit integer list `gadgetRows` in
+`CapSetLowerBound/Gadget28Sync.lean` is reused verbatim from:
+
+- Jack Linge, `Jacklinge12/capset-capacity-bound`, commit
+  `9e6632aea4ba76622e99885651350e9079aebe4c`
+  (https://github.com/Jacklinge12/capset-capacity-bound/tree/9e6632aea4ba76622e99885651350e9079aebe4c),
+  whose two-copy gluing yields the 372-row family recorded by Alexander LaVerdi
+  (`alexanderlvdi/capset-lower-bound-`, commit `aa3817c`).
+
+No separate license file was identified in that upstream commit; copyright and
+attribution for that 27-row integer dataset remain with its original author(s),
+and the CC-BY-NC-SA-4.0 license of this repository applies to the Lean
+formalization and original materials contributed here by G. Du.

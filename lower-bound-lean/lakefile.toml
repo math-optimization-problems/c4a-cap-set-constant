@@ -1,6 +1,6 @@
 name = "CapSetLowerBound"
 version = "0.2.0"
-defaultTargets = ["CapSetLowerBound", "Challenge", "Solution"]
+defaultTargets = ["Challenge", "Solution"]
 
 [[require]]
 name = "mathlib"

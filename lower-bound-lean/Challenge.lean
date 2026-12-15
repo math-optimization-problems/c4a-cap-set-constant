@@ -7,17 +7,14 @@ public import Mathlib.Data.Fintype.Card
 public import Mathlib.Data.Fintype.Pi
 
 /-!
-# Palomar Challenge: Cap Set Constant Lower Bound `C_4a > 2.2296736675`
+# Cap Set Constant Lower Bound (`C_4a > 2.2296736675`)
 
-Canonical formalization of `teorth/optimizationproblems` constant `4a` (the asymptotic
-growth constant of cap sets in `𝔽₃ⁿ`, i.e., subsets of `𝔽₃ⁿ` containing no nontrivial
-three-term arithmetic progression).
+Formalization of `teorth/optimizationproblems` entry `4a` using the supremum
+characterization `capSetConstant := sup_{n ≥ 1} r_3(n)^(1/n)` for cap sets in `𝔽₃ⁿ`
+(subsets containing no nontrivial three-term arithmetic progression).
 
 Target theorem:
-`(22296736675 / 10000000000 : ℝ) < capSetConstant`
-(improving previously recorded lower bounds on `teorth/optimizationproblems` `constants/4a.md`,
-including Alexander LaVerdi (2026, `2.2296357841*`, `[LaV2026]`) and
-Jack Linge (2026, `2.2296496059*`, `[Lin2026]`)).
+`(22296736675 / 10000000000 : ℝ) < capSetConstant`.
 -/
 
 @[expose] public section
